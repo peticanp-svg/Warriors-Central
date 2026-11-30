@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warriors Central | Dub Nation</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><img src="images/warriors-mark.svg" alt="Warriors-inspired bridge mark"> WARRIORS CENTRAL</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#players" onclick="closeMenu()">Players</a>
+        <a href="#championships" onclick="closeMenu()">Titles</a>
+        <a href="#gallery" onclick="closeMenu()">Gallery</a>
+        <a href="#fan" onclick="closeMenu()">Fan Zone</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">WELCOME TO DUB NATION</p>
+        <h1>ONE TEAM.<br><span>ONE FAMILY.</span></h1>
+        <p>
+            Your home for Golden State Warriors basketball.
+            Discover the players, history, championships, and
+            unforgettable moments of the team.
+        </p>
+        <a href="#players" class="btn">MEET THE PLAYERS</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-title">
+        <h2>ABOUT THE WARRIORS</h2>
+        <p>More than basketball. It's a tradition.</p>
+    </div>
+
+    <div class="about-grid">
+        <img
+        src="images/court.jpg"
+        alt="Basketball court">
+
+        <div class="about-text">
+            <h3>Welcome to Dub Nation</h3>
+            <p>
+                The Golden State Warriors are a professional
+                basketball team based in San Francisco,
+                California. They compete in the NBA's
+                Western Conference.
+            </p>
+            <p>
+                Known for teamwork, exciting basketball,
+                and a strong fan community, the Warriors
+                have created many memorable moments
+                throughout basketball history.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>7</h3>
+                    <p>NBA TITLES</p>
+                </div>
+                <div class="stat">
+                    <h3>1946</h3>
+                    <p>FOUNDED</p>
+                </div>
+                <div class="stat">
+                    <h3>GSW</h3>
+                    <p>TEAM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="players-section" id="players">
+    <div class="section-title">
+        <h2>MEET THE WARRIORS</h2>
+        <p>Get to know the 2026–27 Golden State Warriors roster.</p>
+    </div>
+
+    <div class="player-controls">
+        <input
+        type="text"
+        id="playerSearch"
+        placeholder="Search player name..."
+        oninput="filterPlayers()">
+
+        <select id="positionFilter" onchange="filterPlayers()">
+            <option value="all">All Positions</option>
+            <option value="Guard">Guards</option>
+            <option value="Forward">Forwards</option>
+            <option value="Center">Centers</option>
+        </select>
+    </div>
+
+    <div class="player-grid" id="playerGrid">
+
+        <div class="player-card" data-name="Stephen Curry" data-position="Guard">
+            <div class="player-photo"><img src="images/three-point-shot.jpg" alt="Warriors-inspired basketball action illustration"><span>SC</span></div>
+            <div class="player-info"><h3>Stephen Curry</h3><p class="jersey">#30</p><p>Guard</p></div>
+        </div>
+
+        <div class="player-card" data-name="Draymond Green" data-position="Forward">
+            <div class="player-photo"><img src="images/dribble.jpg" alt="Warriors-inspired basketball action illustration"><span>DG</span></div>
+            <div class="player-info"><h3>Draymond Green</h3><p class="jersey">#23</p><p>Forward-Center</p></div>
+        </div>
+
+        <div class="player-card" data-name="Jimmy Butler III" data-position="Forward">
+            <div class="player-photo"><img src="images/layup.jpg" alt="Warriors-inspired basketball action illustration"><span>JB</span></div>
+            <div class="player-info"><h3>Jimmy Butler III</h3><p class="jersey">#10</p><p>Forward</p></div>
+        </div>
+
+        <div class="player-card" data-name="Al Horford" data-position="Center">
+            <div class="player-photo"><img src="images/team-huddle.jpg" alt="Warriors-inspired basketball action illustration"><span>AH</span></div>
+            <div class="player-info"><h3>Al Horford</h3><p class="jersey">#20</p><p>Center</p></div>
+        </div>
+
+        <div class="player-card" data-name="Charles Bassey" data-position="Center">
+            <div class="player-photo"><img src="images/fans.jpg" alt="Warriors-inspired basketball action illustration"><span>CB</span></div>
+            <div class="player-info"><h3>Charles Bassey</h3><p class="jersey">#28</p><p>Forward-Center</p></div>
+        </div>
+
+        <div class="player-card" data-name="LJ Cryer" data-position="Guard">
+            <div class="player-photo"><img src="images/court.jpg" alt="Warriors-inspired basketball action illustration"><span>LC</span></div>
+            <div class="player-info"><h3>LJ Cryer</h3><p class="jersey">#18</p><p>Guard · Two-Way</p></div>
+        </div>
+
+        <div class="player-card" data-name="Graham Ike" data-position="Center">
+            <div class="player-photo"><img src="images/three-point-shot.jpg" alt="Warriors-inspired basketball action illustration"><span>GI</span></div>
+            <div class="player-info"><h3>Graham Ike</h3><p class="jersey">#45</p><p>Forward-Center · Two-Way</p></div>
+        </div>
+
+        <div class="player-card" data-name="Yaxel Lendeborg" data-position="Forward">
+            <div class="player-photo"><img src="images/dribble.jpg" alt="Warriors-inspired basketball action illustration"><span>YL</span></div>
+            <div class="player-info"><h3>Yaxel Lendeborg</h3><p class="jersey">#1</p><p>Forward</p></div>
+        </div>
+
+        <div class="player-card" data-name="Malevy Leons" data-position="Forward">
+            <div class="player-photo"><img src="images/layup.jpg" alt="Warriors-inspired basketball action illustration"><span>ML</span></div>
+            <div class="player-info"><h3>Malevy Leons</h3><p class="jersey">#33</p><p>Forward · Two-Way</p></div>
+        </div>
+
+        <div class="player-card" data-name="De'Anthony Melton" data-position="Guard">
+            <div class="player-photo"><img src="images/three-point-shot.jpg" alt="Warriors-inspired basketball action illustration"><span>DM</span></div>
+            <div class="player-info"><h3>De'Anthony Melton</h3><p class="jersey">#8</p><p>Guard</p></div>
+        </div>
+
+        <div class="player-card" data-name="Moses Moody" data-position="Guard">
+            <div class="player-photo"><img src="images/dribble.jpg" alt="Warriors-inspired basketball action illustration"><span>MM</span></div>
+            <div class="player-info"><h3>Moses Moody</h3><p class="jersey">#4</p><p>Guard</p></div>
+        </div>
+
+        <div class="player-card" data-name="Georges Niang" data-position="Forward">
+            <div class="player-photo"><img src="images/layup.jpg" alt="Warriors-inspired basketball action illustration"><span>GN</span></div>
+            <div class="player-info"><h3>Georges Niang</h3><p class="jersey">#32</p><p>Forward</p></div>
+        </div>
+
+        <div class="player-card" data-name="Gary Payton II" data-position="Guard">
+            <div class="player-photo"><img src="images/team-huddle.jpg" alt="Warriors-inspired basketball action illustration"><span>GP</span></div>
+            <div class="player-info"><h3>Gary Payton II</h3><p class="jersey">#0</p><p>Guard</p></div>
+        </div>
+
+        <div class="player-card" data-name="Brandin Podziemski" data-position="Guard">
+            <div class="player-photo"><img src="images/fans.jpg" alt="Warriors-inspired basketball action illustration"><span>BP</span></div>
+            <div class="player-info"><h3>Brandin Podziemski</h3><p class="jersey">#2</p><p>Guard</p></div>
+        </div>
+
+        <div class="player-card" data-name="Kristaps Porzingis" data-position="Center">
+            <div class="player-photo"><img src="images/court.jpg" alt="Warriors-inspired basketball action illustration"><span>KP</span></div>
+            <div class="player-info"><h3>Kristaps Porzingis</h3><p class="jersey">#7</p><p>Forward-Center</p></div>
+        </div>
+
+        <div class="player-card" data-name="Will Richard" data-position="Guard">
+            <div class="player-photo"><img src="images/three-point-shot.jpg" alt="Warriors-inspired basketball action illustration"><span>WR</span></div>
+            <div class="player-info"><h3>Will Richard</h3><p class="jersey">#3</p><p>Guard</p></div>
+        </div>
+
+        <div class="player-card" data-name="Gui Santos" data-position="Forward">
+            <div class="player-photo"><img src="images/dribble.jpg" alt="Warriors-inspired basketball action illustration"><span>GS</span></div>
+            <div class="player-info"><h3>Gui Santos</h3><p class="jersey">#15</p><p>Forward</p></div>
+        </div>
+
+        <div class="player-card" data-name="Brandon Williams" data-position="Guard">
+            <div class="player-photo"><img src="images/layup.jpg" alt="Warriors-inspired basketball action illustration"><span>BW</span></div>
+            <div class="player-info"><h3>Brandon Williams</h3><p class="jersey">#12</p><p>Guard</p></div>
+        </div>
+
+    </div>
+</section>
+
+<section class="championships" id="championships">
+    <div class="section-title">
+        <h2>CHAMPIONSHIP HISTORY</h2>
+        <p>A legacy built through generations of basketball.</p>
+    </div>
+
+    <div class="trophy-grid">
+        <div class="trophy"><div class="icon">🏆</div><h3>1947 Vs Chicago Stags</h3><p>NBA Champion</p></div>
+        <div class="trophy"><div class="icon">🏆</div><h3>1956 Vs Detroit Pistons</h3><p>NBA Champions</p></div>
+        <div class="trophy"><div class="icon">🏆</div><h3>1975 Vs Washington Bullets</h3><p>NBA Champions</p></div>
+        <div class="trophy"><div class="icon">🏆</div><h3>2015 Vs Cleveland Cavaliers</h3><p>NBA Champions</p></div>
+        <div class="trophy"><div class="icon">🏆</div><h3>2017 Vs Cleveland Cavaliers</h3><p>NBA Champions</p></div>
+        <div class="trophy"><div class="icon">🏆</div><h3>2018 Vs Cleveland Cavaliers</h3><p>NBA Champions</p></div>
+        <div class="trophy"><div class="icon">🏆</div><h3>2022 Vs Boston Celtics</h3><p>NBA Champions</p></div></div>
+
+    <p class="history-note">
+        The 1947 and 1956 titles were won when the franchise
+        was known as the Philadelphia Warriors.
+    </p>
+</section>
+
+<section class="gallery" id="gallery">
+    <div class="section-title">
+        <h2>WARRIORS GALLERY</h2>
+        <p>Relive the greatest moments in Golden State Warriors history.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="images/team-huddle.jpg"
+                 alt="Golden State Warriors celebrating the 2015 NBA championship"
+                 loading="lazy">
+            <div class="gallery-caption">
+                <h3>2015 NBA CHAMPIONS</h3>
+                <p>The Warriors capture their first title in 40 years.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/trophy.jpg"
+                 alt="Golden State Warriors 2017 championship celebration"
+                 loading="lazy">
+            <div class="gallery-caption">
+                <h3>2017 CHAMPIONS</h3>
+                <p>Golden State celebrates another NBA championship.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/three-point-shot.jpg"
+                 alt="Stephen Curry celebrating the 2022 NBA championship"
+                 loading="lazy">
+            <div class="gallery-caption">
+                <h3>2022 FINALS MVP</h3>
+                <p>Stephen Curry earns his first Finals MVP award.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/dribble.jpg"
+                 alt="Stephen Curry and Klay Thompson celebrating"
+                 loading="lazy">
+            <div class="gallery-caption">
+                <h3>THE SPLASH BROTHERS</h3>
+                <p>Stephen Curry and Klay Thompson share the court.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/fans.jpg"
+                 alt="Stephen Curry during a Warriors playoff game"
+                 loading="lazy">
+            <div class="gallery-caption">
+                <h3>PLAYOFF MAGIC</h3>
+                <p>Curry delivers another memorable postseason performance.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/layup.jpg"
+                 alt="Stephen Curry celebrating a Warriors game"
+                 loading="lazy">
+            <div class="gallery-caption">
+                <h3>CURRY'S CELEBRATION</h3>
+                <p>An iconic moment for Stephen Curry and Dub Nation.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="fan-zone" id="fan">
+    <h2>JOIN THE DUB NATION!</h2>
+    <p>Be part of the energy, passion, and community behind the Golden State Warriors.</p>
+
+    <img
+        src="images/fans.jpg"
+        alt="A crowd of basketball fans cheering together in blue and gold"
+        class="dub-nation-image">
+
+    <p class="fan-question">Who is your favorite Golden State Warriors player?</p>
+
+    <div class="vote-buttons">
+        <button onclick="vote('Stephen Curry')">Stephen Curry</button>
+        <button onclick="vote('Draymond Green')">Draymond Green</button>
+        <button onclick="vote('Jimmy Butler III')">Jimmy Butler</button>
+        <button onclick="vote('Brandin Podziemski')">Brandin Podziemski</button>
+    </div>
+
+    <p id="vote-result">Choose your favorite player!</p>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>CONTACT:
+https: General Ticketing email address: ticketing@warriors.com
+Membership Services email address: membershipservices@warriors.com
+For mobile ticketing assistance, please visit www.warriors.com/mobile</h2>
+        <p>Thank you for visiting Warriors Central!</p>
+    </div>
+
+    <p>A fan-made website dedicated to the Golden State Warriors.</p>
+    <a href="https://www.nba.com/warriors" target="_blank" class="btn">
+        TO OFFICIAL WARRIORS WEBSITE
+    </a>
+</section>
+
+</main>
+
+<footer>
+    <h3>FOREVER WARRIORS </h3>
+    <p>Created by: Patrick Q. Petican</p>
+    <p>Golden State Warriors Fan Website</p>
+    <p>© 2026 Warriors Central. Fan-made educational project.</p>
+</footer>
+
+<a href="#home" class="back-top" aria-label="Back to top">↑</a>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+
+function filterPlayers() {
+    let search = document.getElementById("playerSearch").value.toLowerCase();
+    let position = document.getElementById("positionFilter").value;
+    let cards = document.querySelectorAll(".player-card");
+
+    cards.forEach(function(card) {
+        let name = card.dataset.name.toLowerCase();
+        let playerPosition = card.dataset.position;
+
+        let matchesName = name.includes(search);
+        let matchesPosition =
+            position === "all" || playerPosition === position;
+
+        card.style.display =
+            matchesName && matchesPosition ? "block" : "none";
+    });
+}
+
+function vote(player) {
+    document.getElementById("vote-result").textContent =
+        "Your favorite player is " + player + "! Go Warriors!";
+}
+</script>
+
+</body>
+</html>
